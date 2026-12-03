@@ -4,11 +4,15 @@ import tailwindcss from '@tailwindcss/vite'
 import fs from 'node:fs'
 import path from 'node:path'
 
-import siteConfiguration from './.figma/make/site.json' with { type: 'json' }
 
 
 // Vite config — https://vitejs.dev/config/
 export default defineConfig(({ mode }) => {
+  const siteConfigurationPath = path.resolve(import.meta.dirname, '.figma/make/site.json')
+  const siteConfiguration = fs.existsSync(siteConfigurationPath)
+    ? (JSON.parse(fs.readFileSync(siteConfigurationPath, 'utf8')) as FigmaSiteConfiguration)
+    : {}
+
   // .figma/make/deploy-preview passes `--mode development` for cached-preview builds.
   const emitSourcemaps = mode === 'development'
 
